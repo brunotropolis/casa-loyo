@@ -3,42 +3,900 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Casa Loyo · Materiais de Marca</title>
+<title>Guia de Marca e Conteúdo · Casa Loyo</title>
 <meta name="robots" content="noindex">
+<meta name="description" content="Guia completo da Casa Loyo: marca (essência, logo, cores, tipografia), posicionamento, personas, linha editorial, posts prontos, bio e manual de postagem.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&display=swap" rel="stylesheet">
 <style>
-  :root{--cream:#f6eedf;--ink:#2b2118;--muted:#6e5b49;--brasa:#c25a2a;--dour:#d9a441;--sepia:#4a3728;--sepia-deep:#382a1e;--line:#e6d9c4}
+  :root{
+    --cream:#f6eedf;--paper:#fbf6ec;--ink:#2b2118;--muted:#6e5b49;
+    --brasa:#c25a2a;--brasa-deep:#9c4520;--dour:#d9a441;--sepia:#4a3728;--sepia-deep:#382a1e;--line:#e6d9c4;
+    --do:#2f7d5b;--do-bg:#e6f2ea;--do-line:#bfe0cd;
+    --dont:#b8543f;--dont-bg:#f7e7df;--dont-line:#eec7b6;
+    --t-cream:#f6eedf;--t-smoke:#efe7d9;--t-butter:#f7edd6;--t-ember:#f5e3d4;
+  }
   *{box-sizing:border-box;margin:0;padding:0}
-  body{background:var(--sepia-deep);color:var(--cream);font-family:'Karla',system-ui,sans-serif;min-height:100vh;display:grid;place-items:center;padding:32px 20px;position:relative;overflow-x:hidden}
-  .bg{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;opacity:.22}
-  .veil{position:fixed;inset:0;background:radial-gradient(ellipse at center,rgba(43,26,15,.55),rgba(43,26,15,.95))}
-  .card{position:relative;z-index:2;text-align:center;max-width:620px}
-  .logo{width:110px;height:110px;border-radius:50%;border:3px solid var(--dour);margin-bottom:18px}
-  h1{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(1.9rem,5vw,2.7rem);line-height:1.1;margin-bottom:10px}
-  h1 span{color:var(--dour)}
-  .sub{color:#e5d6bb;margin-bottom:30px;font-size:1.02rem}
-  .links{display:grid;gap:14px}
-  a.doc{display:block;background:rgba(246,238,223,.06);border:1px solid rgba(217,164,65,.4);border-radius:16px;padding:20px 24px;color:var(--cream);text-decoration:none;text-align:left;transition:.2s;backdrop-filter:blur(2px)}
-  a.doc:hover{background:rgba(217,164,65,.16);transform:translateY(-2px)}
-  a.doc .t{font-family:'Fraunces',serif;font-size:1.25rem;font-weight:600;color:var(--dour)}
-  a.doc .d{font-size:.92rem;color:#e5d6bb;margin-top:4px}
-  .foot{margin-top:30px;font-size:.8rem;color:#a8937a}
+  html{scroll-behavior:smooth}
+  body{background:var(--cream);color:var(--ink);font-family:'Karla',system-ui,sans-serif;line-height:1.62;-webkit-font-smoothing:antialiased}
+  .serif{font-family:'Fraunces',Georgia,serif}
+  .wrap{max-width:940px;margin:0 auto;padding:0 24px}
+  em{font-style:italic;color:var(--sepia)}
+  strong{font-weight:700}
+
+  .cover{background:var(--sepia-deep);color:var(--cream);position:relative;overflow:hidden}
+  .cover .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.34}
+  .cover .veil{position:absolute;inset:0;background:linear-gradient(90deg,rgba(43,26,15,.93),rgba(43,26,15,.55))}
+  .cover .wrap{position:relative;z-index:2;padding:64px 24px 54px}
+  .brandline{display:inline-flex;align-items:center;gap:13px;font-family:'Fraunces',serif;font-weight:600;font-size:1.25rem}
+  .brandline img{height:52px;width:52px;border-radius:50%;border:2px solid var(--dour)}
+  .brandline span{color:var(--dour)}
+  .cover h1{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(2.1rem,5.6vw,3.4rem);line-height:1.08;letter-spacing:-.02em;margin:24px 0 14px;color:var(--cream)}
+  .cover .sub{color:#ecdfc8;font-size:1.1rem;max-width:56ch}
+  .cover .kicker{font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;color:var(--dour);font-weight:600}
+
+  nav.toc{background:var(--sepia-deep);position:sticky;top:0;z-index:20;border-top:1px solid rgba(217,164,65,.25)}
+  nav.toc .wrap{display:flex;gap:6px;overflow-x:auto;padding:10px 24px;scrollbar-width:none}
+  nav.toc .wrap::-webkit-scrollbar{display:none}
+  nav.toc a{white-space:nowrap;color:#dcc9a8;text-decoration:none;font-size:.82rem;font-weight:600;padding:7px 13px;border-radius:20px;transition:.2s}
+  nav.toc a:hover{background:rgba(217,164,65,.18);color:var(--cream)}
+
+  section{padding:48px 0}
+  .t-cream{background:var(--t-cream)}
+  .t-smoke{background:var(--t-smoke)}
+  .t-butter{background:var(--t-butter)}
+  .t-ember{background:var(--t-ember)}
+  .num{display:inline-block;font-family:'Fraunces',serif;font-weight:600;color:var(--brasa-deep);font-size:.95rem;margin-bottom:6px}
+  h2.sec{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(1.7rem,4vw,2.5rem);letter-spacing:-.02em;line-height:1.1;margin-bottom:8px}
+  .lead{color:var(--muted);font-size:1.08rem;margin-bottom:22px;max-width:66ch}
+  p{margin:0 0 14px;max-width:70ch}
+  h3{font-family:'Fraunces',serif;font-weight:600;font-size:1.3rem;margin:22px 0 8px}
+  ul,ol{margin:0 0 16px;padding-left:22px}
+  li{margin-bottom:7px;max-width:68ch}
+  code{background:#fff;border:1px solid var(--line);padding:2px 6px;border-radius:5px;font-size:.9em}
+
+  .callout{background:var(--sepia);color:var(--cream);border-radius:16px;padding:24px 28px;margin:22px 0}
+  .callout .big{font-family:'Fraunces',serif;font-style:italic;font-size:clamp(1.3rem,3vw,1.7rem);line-height:1.35;color:var(--cream)}
+  .callout .big b{font-style:normal;color:var(--dour)}
+  .callout p{color:#ecdfc8;margin:10px 0 0}
+  .note{background:#fff;border:1px solid var(--line);border-left:4px solid var(--brasa);border-radius:10px;padding:15px 18px;margin:18px 0;font-size:.98rem}
+  .note strong{color:var(--brasa-deep)}
+
+  table{width:100%;border-collapse:collapse;margin:18px 0;font-size:.95rem;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:#f8efdd;font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--brasa-deep)}
+  tr:last-child td{border-bottom:none}
+  .twrap{overflow-x:auto}
+  .stars{color:var(--brasa);letter-spacing:2px;white-space:nowrap}
+
+  .isnot{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+  .isnot .col{border-radius:16px;padding:18px 20px;border:1px solid}
+  .isnot .is{background:var(--do-bg);border-color:var(--do-line)}
+  .isnot .not{background:var(--dont-bg);border-color:var(--dont-line)}
+  .isnot h5{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;font-weight:700;margin-bottom:12px}
+  .isnot .is h5{color:var(--do)}
+  .isnot .not h5{color:var(--dont)}
+  .ti{font-size:.94rem;line-height:1.5;margin-bottom:10px;padding-left:24px;position:relative;color:var(--ink)}
+  .ti:before{position:absolute;left:0;top:0;font-weight:800}
+  .is .ti:before,.talk-do .ti:before{content:'✓';color:var(--do)}
+  .not .ti:before,.talk-dont .ti:before{content:'✕';color:var(--dont)}
+
+  .logo-show{display:grid;grid-template-columns:220px 1fr;gap:24px;align-items:start;margin:18px 0}
+  .logo-tile{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px;display:grid;place-items:center}
+  .logo-tile img{width:150px;height:150px;border-radius:50%}
+  .logo-dark{background:var(--sepia-deep)}
+
+  .swatches{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}
+  .sw{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#fff}
+  .sw .chip{height:86px}
+  .sw .info{padding:12px 15px}
+  .sw .nm{font-weight:700;font-size:.95rem}
+  .sw .hex{font-size:.83rem;color:var(--muted);font-family:monospace}
+  .sw .fn{font-size:.85rem;color:var(--muted);margin-top:5px;line-height:1.45}
+
+  .type-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin:14px 0}
+  .type-card .lbl{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--brasa-deep);font-weight:700;margin-bottom:8px}
+  .type-card .sample-serif{font-family:'Fraunces',serif;font-size:2rem;font-weight:600;line-height:1.15}
+  .type-card .sample-sans{font-size:1.05rem;line-height:1.6}
+  .type-card .alt{font-size:.88rem;color:var(--muted);margin-top:10px}
+
+  .board{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+  .board img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:14px;display:block}
+  .board .cap{font-size:.82rem;color:var(--muted);margin-top:5px;text-align:center}
+  .board.asp{grid-template-columns:repeat(5,1fr)}
+  .asp-card{background:#fff;border:1px solid var(--line);border-left:4px solid var(--dour);border-radius:14px;padding:16px 20px;margin:14px 0 6px}
+  .asp-card h4{font-family:'Fraunces',serif;font-size:1.08rem;margin-bottom:6px}
+  .asp-card p{margin:0 0 8px;font-size:.94rem;color:var(--muted)}
+  .asp-card ul{margin:0;padding-left:20px}
+  .asp-card li{font-size:.92rem;color:var(--ink);margin-bottom:5px}
+
+  .persona{margin:24px 0 8px}
+  .p-eyebrow{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--brasa-deep);font-weight:700}
+  .p-head h3{font-family:'Fraunces',serif;font-size:2rem;margin:6px 0 2px}
+  .p-role{color:var(--muted);font-weight:600;margin-bottom:14px}
+  .cols{display:grid;grid-template-columns:300px 1fr;gap:22px;align-items:start}
+  .pcard{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 18px 40px -28px rgba(74,55,40,.4)}
+  .pcard .img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;background:var(--cream)}
+  .facts{padding:16px 18px}
+  .facts h4{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--brasa-deep);font-weight:700;margin-bottom:10px}
+  .fact{font-size:.9rem;margin-bottom:8px}
+  .fact b{color:var(--sepia)}
+  .qlead{font-family:'Fraunces',serif;font-style:italic;font-size:1.25rem;line-height:1.35;color:var(--sepia);padding-left:18px;border-left:4px solid var(--brasa);margin-bottom:16px}
+  .block{background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px 18px;margin-bottom:12px}
+  .block h4{font-family:'Fraunces',serif;font-size:1.08rem;margin-bottom:8px}
+  .block p{margin:0;font-size:.96rem;color:var(--muted)}
+  .values{list-style:none;padding:0;margin:0}
+  .values li{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px 14px;margin-bottom:8px;font-size:.96rem;max-width:none}
+  .values li .n{flex:0 0 26px;height:26px;border-radius:50%;background:var(--sepia);color:var(--cream);font-weight:700;display:grid;place-items:center;font-size:.82rem}
+  .block.tension{background:linear-gradient(135deg,#fff,#f7e8e0);border-color:var(--dont-line)}
+  .block.tension h4{color:var(--dont)}
+  .block.want{background:linear-gradient(135deg,#eef5f0,#fff);border-color:var(--do-line)}
+  .block.want h4{color:var(--do)}
+  .quotes{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+  .q{background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 13px;font-style:italic;color:var(--sepia);font-size:.93rem}
+
+  .talk{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+  .talk-col{border-radius:16px;padding:18px 20px;border:1px solid}
+  .talk-do{background:var(--do-bg);border-color:var(--do-line)}
+  .talk-dont{background:var(--dont-bg);border-color:var(--dont-line)}
+  .talk-col h5{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+  .talk-do h5{color:var(--do)}
+  .talk-dont h5{color:var(--dont)}
+
+  .pillar{background:#fff;border:1px solid var(--line);border-left:5px solid var(--pc,var(--brasa));border-radius:14px;padding:16px 20px;margin-bottom:12px}
+  .pillar h3{margin:0 0 3px;font-size:1.15rem}
+  .pillar .pct{float:right;font-weight:700;color:var(--muted);font-size:.88rem}
+  .pillar p{margin:2px 0 0;font-size:.96rem}
+  .pillar .img{color:var(--brasa-deep);font-size:.9rem;margin-top:6px}
+
+  .anatomy{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 24px}
+  .achip{background:#fff;border:1px solid var(--line);border-radius:20px;padding:7px 14px;font-size:.86rem;font-weight:600}
+  .achip b{color:var(--brasa-deep)}
+  .igrid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .igpost{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 18px 40px -30px rgba(74,55,40,.45)}
+  .igpost .ihead{display:flex;align-items:center;gap:9px;padding:11px 14px;border-bottom:1px solid #f2e9d6}
+  .igpost .iav{width:30px;height:30px;border-radius:50%;object-fit:cover;display:block}
+  .igpost .ihandle{font-weight:700;font-size:.86rem}
+  .igpost .iimg{width:100%;aspect-ratio:1/1;object-fit:cover;display:block}
+  .igpost .iact{display:flex;gap:14px;padding:9px 14px 2px;font-size:1.15rem;color:var(--ink)}
+  .igpost .iact .save{margin-left:auto}
+  .igpost .icap{padding:4px 14px 16px;font-size:.92rem;white-space:pre-line;color:var(--ink)}
+  .igpost .icap .h{color:#7a94b8}
+  .igtag{display:inline-block;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:var(--brasa-deep);font-weight:700;padding:8px 14px 0}
+  .keynote{background:#fff;border:1px dashed var(--brasa);border-radius:12px;padding:14px 18px;margin-top:18px;font-size:.95rem;color:var(--muted)}
+
+  .bio{background:var(--sepia);color:var(--cream);border-radius:14px;padding:18px 20px;margin:12px 0;white-space:pre-wrap;font-size:1rem;line-height:1.6;position:relative}
+  .bio.rec{border:2px solid var(--dour)}
+  .bio .lbl{display:block;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--dour);margin-bottom:8px;font-weight:700}
+  .selo{position:absolute;top:-12px;right:16px;background:var(--dour);color:#2a1a0d;font-weight:700;font-size:.76rem;padding:5px 12px;border-radius:20px;box-shadow:0 8px 18px -8px rgba(0,0,0,.5)}
+
+  .ctx{background:var(--sepia-deep);color:#efe3cd;border-radius:16px;padding:8px;margin:18px 0;position:relative}
+  .ctx pre{white-space:pre-wrap;font-family:ui-monospace,Consolas,monospace;font-size:.83rem;line-height:1.6;padding:20px 22px;overflow:auto}
+  .ctx .lbl{position:absolute;top:-12px;left:18px;background:var(--dour);color:#2a1a0d;font-weight:700;font-size:.76rem;padding:5px 12px;border-radius:20px}
+
+  .final{background:var(--sepia);color:var(--cream);text-align:center;padding:44px 24px;border-radius:18px;margin-top:6px}
+  .final .big{font-family:'Fraunces',serif;font-style:italic;font-size:clamp(1.3rem,3.2vw,1.8rem);line-height:1.4;color:var(--cream)}
+  .final .big b{font-style:normal;color:var(--dour)}
+  footer{color:var(--muted);font-size:.82rem;padding:26px 0 60px;text-align:center;background:var(--t-cream)}
+
+  .intro-hook{font-family:'Fraunces',serif;font-size:clamp(1.4rem,3vw,1.9rem);font-style:italic;color:var(--sepia);margin:4px 0 22px;line-height:1.3}
+  .steps{margin:6px 0 22px}
+  .step{display:flex;gap:14px;align-items:flex-start;margin-bottom:14px}
+  .step .sn{flex:0 0 34px;height:34px;border-radius:50%;background:var(--sepia);color:var(--cream);font-family:'Fraunces',serif;font-weight:600;display:grid;place-items:center}
+  .step .st{flex:1}
+  .step .st b{display:block;color:var(--ink);font-size:1.05rem;margin-bottom:2px;font-family:'Fraunces',serif}
+  .step .st p{margin:0;color:var(--muted)}
+  .depara{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:stretch;margin:24px 0}
+  .dp{border-radius:16px;padding:18px 20px;border:1px solid}
+  .dp .dlbl{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;margin-bottom:6px}
+  .dp .txt{font-size:1.02rem;line-height:1.4}
+  .dp .sub{font-size:.85rem;margin-top:8px}
+  .dp.de{background:#efe8da;border-color:var(--line)}
+  .dp.de .dlbl,.dp.de .sub{color:#9c8767}
+  .dp.de .txt{color:var(--muted)}
+  .dp.para{background:#fff;border-color:var(--brasa);box-shadow:0 16px 34px -24px rgba(156,69,32,.55)}
+  .dp.para .dlbl,.dp.para .sub{color:var(--brasa-deep)}
+  .dp.para .txt{color:var(--ink);font-weight:600}
+  .arrow{display:grid;place-items:center;font-size:1.7rem;color:var(--brasa)}
+  .concept-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0 20px}
+  .ccard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+  .ccard .ic{font-size:1.6rem}
+  .ccard h4{font-family:'Fraunces',serif;font-size:1.12rem;margin:6px 0 4px}
+  .ccard p{margin:0;font-size:.92rem;color:var(--muted)}
+
+  @media(max-width:720px){
+    .depara{grid-template-columns:1fr}
+    .arrow{transform:rotate(90deg)}
+    .concept-cards{grid-template-columns:1fr}
+    .cols{grid-template-columns:1fr}
+    .pcard{max-width:340px}
+    .talk{grid-template-columns:1fr}
+    .igrid{grid-template-columns:1fr}
+    .isnot{grid-template-columns:1fr}
+    .logo-show{grid-template-columns:1fr}
+    .swatches{grid-template-columns:1fr 1fr}
+    .board{grid-template-columns:1fr 1fr}
+    .board.asp{grid-template-columns:1fr 1fr}
+  }
 </style>
 </head>
 <body>
-<img class="bg" src="assets/fogo-web.jpg" alt="">
-<div class="veil"></div>
-<div class="card">
-  <img class="logo" src="assets/logo.jpg" alt="Casa Loyo">
-  <h1>Casa <span>Loyo</span><br>Materiais de marca e conteúdo</h1>
-  <p class="sub">Defumado com tempo e cuidado. Do nosso fogo pra sua mesa.</p>
-  <div class="links">
-    <a class="doc" href="guia.html"><span class="t">📗 Guia de Conteúdo</span><div class="d">Posicionamento, personas, dores, linha editorial, posts prontos, bio e manual de postagem.</div></a>
-    <a class="doc" href="marca.html"><span class="t">📕 Estudo de Marca</span><div class="d">Essência, logo, cores, tipografia, fotografia, voz e o contexto pronto pra produzir com o Claude.</div></a>
+
+<header class="cover">
+  <img class="bg" src="assets/fogo-web.jpg" alt="">
+  <div class="veil"></div>
+  <div class="wrap">
+    <div class="brandline"><img src="assets/logo.jpg" alt="">Casa <span>Loyo</span></div>
+    <div class="kicker" style="margin-top:22px">Guia de marca e conteúdo</div>
+    <h1>A defumação de verdade,<br>do nosso fogo pra sua mesa</h1>
+    <p class="sub">A marca, a ideia por trás e o passo a passo para a Casa Loyo virar a referência de carnes defumadas de Piracicaba nas redes. Feito com pesquisa de mercado e leitura direta dos perfis de referência.</p>
   </div>
-  <div class="foot">Piracicaba · agosto de 2026</div>
-</div>
+</header>
+
+<nav class="toc">
+  <div class="wrap">
+    <a href="#ideia">1· Conceito</a>
+    <a href="#referencias">2· Referências</a>
+    <a href="#essencia">3· Essência</a>
+    <a href="#logo">4· Logo</a>
+    <a href="#cores">5· Cores</a>
+    <a href="#tipografia">6· Tipografia</a>
+    <a href="#foto">7· Fotografia</a>
+    <a href="#personas">8· Personas</a>
+    <a href="#dores">9· Dores</a>
+    <a href="#pilares">10· Pilares</a>
+    <a href="#pratica">11· Posts</a>
+    <a href="#bio">12· Bio</a>
+    <a href="#manual">13· Manual</a>
+    <a href="#ideias">14· Ideias</a>
+    <a href="#claude">15· Claude</a>
+  </div>
+</nav>
+
+<!-- 1 · CONCEITO -->
+<section id="ideia" class="t-cream"><div class="wrap">
+  <span class="num">01</span>
+  <h2 class="sec">O conceito</h2>
+  <p class="lead">Antes das táticas (personas, posts, bio), a ideia que guia tudo. É ela que separa a Casa Loyo de qualquer outra defumação da cidade.</p>
+  <p class="intro-hook">A Casa Loyo não vende carne defumada. Vende o almoço especial sem o trabalho.</p>
+
+  <div class="steps">
+    <div class="step"><span class="sn">1</span><div class="st"><b>O cenário</b><p>O churrasco movimentou R$ 1,2 bilhão no Brasil em 2025, alta de 39% sobre 2024, e o BBQ americano é a frente que mais cresce. Em Piracicaba já existem nomes fortes: a SRCUSTELA (franquia de fim de semana) e a Smoker Barbecue (20 anos de estrada, eventos). O interesse existe e está aquecido.</p></div></div>
+    <div class="step"><span class="sn">2</span><div class="st"><b>A armadilha</b><p>Se a Casa Loyo entrar como "mais um BBQ", compete de frente com quem tem franquia, evento e 20 mil seguidores. E se competir por preço, vira commodity: sempre vai ter alguém cobrando menos. Nessa briga, marca pequena perde.</p></div></div>
+    <div class="step"><span class="sn">3</span><div class="st"><b>A virada</b><p>O cliente da Casa Loyo não quer ir num evento de BBQ. Ele quer aquela carne especial NA CASA DELE, no domingo com a família, sem precisar de defumador, sem saber a técnica e sem passar 10 horas no fogo. Ninguém na cidade é dono dessa conversa: a defumação artesanal pra levar pra mesa de casa.</p></div></div>
+  </div>
+
+  <div class="depara">
+    <div class="dp de"><div class="dlbl">De</div><div class="txt">"Mais um perfil de BBQ mostrando carne bonita."</div><div class="sub">Compete com franquia e evento. Briga desigual.</div></div>
+    <div class="arrow">→</div>
+    <div class="dp para"><div class="dlbl">Para</div><div class="txt">"A carne especial do seu fim de semana, defumada com tempo de verdade, pronta pra aquecer e servir."</div><div class="sub">Dono de uma conversa que ninguém ocupa na cidade.</div></div>
+  </div>
+
+  <div class="callout">
+    <div class="big">O que a Casa Loyo entrega é <b>tempo.</b> As horas de fogo que o cliente não tem, e as horas de mesa que ele quer ter.</div>
+    <p>A gente passa 8, 10, 12 horas cuidando do fogo pra ele passar o domingo na mesa com a família, não na cozinha. A qualidade e o preço justo são consequência do processo, não o discurso.</p>
+  </div>
+
+  <p style="margin-top:4px"><strong>O conceito se apoia em três coisas:</strong></p>
+  <div class="concept-cards">
+    <div class="ccard"><div class="ic">🔥</div><h4>Tempo de fogo</h4><p>Horas de defumação lenta, lenha escolhida, sem atalho. É o que ninguém consegue fazer em casa.</p></div>
+    <div class="ccard"><div class="ic">🏠</div><h4>Feito como pra família</h4><p>A marca nasceu do Loyo, o pai que nunca recusou uma carne. Comida que abraça, de gente pra gente.</p></div>
+    <div class="ccard"><div class="ic">⏱️</div><h4>Praticidade de verdade</h4><p>Chega pronto. Aquece, serve e senta. O trabalho é nosso, a mesa é sua.</p></div>
+  </div>
+
+  <p><strong>Na prática:</strong> cada post, cada resposta no WhatsApp e cada bastidor reforçam uma única mensagem: "essa é a carne especial que eu não sei fazer, feita por quem sabe, pronta pra minha mesa". É isso que faz o cliente encomendar de novo e indicar.</p>
+
+  <p style="margin-top:14px"><strong>A bandeira que guia a comunicação:</strong></p>
+  <p class="serif" style="font-size:1.35rem;font-style:italic;color:var(--sepia)">"Defumado com tempo e cuidado. Do nosso fogo pra sua mesa."</p>
+</div></section>
+
+<!-- 2 · REFERÊNCIAS -->
+<section id="referencias" class="t-smoke"><div class="wrap">
+  <span class="num">02</span>
+  <h2 class="sec">O que roubar (e o que evitar) das referências</h2>
+  <p class="lead">Os 5 perfis foram abertos e analisados um a um. O resumo honesto: cada um ensina uma coisa, e nenhum deve ser copiado inteiro, porque nenhum tem o tamanho e a história da Casa Loyo.</p>
+
+  <div class="twrap"><table>
+    <tr><th>Perfil</th><th>O que é</th><th>Roubar</th><th>Evitar</th></tr>
+    <tr><td><strong>SRCUSTELA</strong><br>16,4 mil · Piracicaba</td><td>Franquia de costela de fim de semana, visual amarelo e preto, humor de meme.</td><td>Constância brutal e destaques organizados (Cardápio, Localização, por corte).</td><td>O humor agressivo e os cards carregados de design. Funciona pra franquia com verba, soa forçado em marca artesanal.</td></tr>
+    <tr><td><strong>Smoker Barbecue</strong><br>27,6 mil · Piracicaba</td><td>20 anos de BBQ, eventos e festivais, fundador aparecendo sempre.</td><td>O rosto do dono como personagem e a ideia de "família Smoker". Gente conecta com gente.</td><td>Depender de evento e festival. A Casa Loyo vende pra mesa de casa, não pra fila de festival.</td></tr>
+    <tr><td><strong>Dona Nice</strong><br>59,1 mil · Santos</td><td>Steakhouse premiada, feed cheio de pessoas, equipe e celebração.</td><td>Mostrar pessoas e momentos, não só comida. Prêmio e prova social em destaque.</td><td>O tom de restaurante grande com salão. É outro modelo de negócio.</td></tr>
+    <tr><td><strong>Deli Deli</strong><br>6,4 mil · Santos</td><td>Hamburgueria artesanal com pastrami e American BBQ, estética editorial caprichada.</td><td>A prova de que capricho visual não depende de tamanho: cardápio escrito à mão, vídeo simples e bem feito, eventos próprios.</td><td>Nada grave. É a referência mais próxima do caminho da Casa Loyo.</td></tr>
+    <tr><td><strong>Franklin BBQ</strong><br>483 mil · Texas</td><td>A maior referência de defumação do mundo. Feed simples: produto real, processo e educação.</td><td>A lição mais valiosa: foto honesta de carne de verdade + obsessão pelo processo constroem autoridade mundial. Sem design, sem meme.</td><td>Copiar o inglês e a cultura texana. A Casa Loyo traduz a técnica pra mesa brasileira: polenta, risoto, almoço de domingo.</td></tr>
+  </table></div>
+
+  <div class="note"><strong>Conclusão da análise:</strong> o caminho da Casa Loyo é o de Franklin + Deli Deli: produto real, processo e capricho artesanal, com o toque de gente da Smoker (o rosto por trás do fogo). Não é o caminho da SRCUSTELA (meme + design pesado), que é o mais tentador de imitar por ser o concorrente direto.</div>
+</div></section>
+
+<!-- 3 · ESSÊNCIA -->
+<section id="essencia" class="t-cream"><div class="wrap">
+  <span class="num">03</span>
+  <h2 class="sec">Essência da marca</h2>
+  <p class="lead">A Casa Loyo nasceu de uma paixão que foi além do prato: aprender a preparar cada detalhe de uma refeição. O nome e o rosto do logo são uma homenagem ao pai, que todos chamavam de Loyo, apreciador de comida que nunca recusou uma carne.</p>
+
+  <div class="callout">
+    <div class="big">Comida que <b>abraça.</b> Feita com o tempo que ela merece, por gente que ama fazer.</div>
+    <p>A defumação é a expressão máxima disso: horas de fogo, atenção e cuidado que terminam numa mesa de família satisfeita. É uma marca de afeto com técnica, não de técnica com marketing.</p>
+  </div>
+
+  <div class="isnot">
+    <div class="col is">
+      <h5>A Casa Loyo é</h5>
+      <div class="ti">Artesanal de verdade: processo lento, lote pequeno, capricho em cada etapa</div>
+      <div class="ti">Familiar e acolhedora: a comida que abraça, o pai no logo, a mesa cheia</div>
+      <div class="ti">Confiante no que faz: sabe o ponto, a lenha e o tempo, e mostra</div>
+      <div class="ti">Próxima: fala como gente, responde como gente, é de Piracicaba</div>
+      <div class="ti">Generosa: ensina, dá dica, quer que o cliente acerte na mesa dele</div>
+    </div>
+    <div class="col not">
+      <h5>A Casa Loyo não é</h5>
+      <div class="ti">Uma franquia de BBQ com tom de meme e liquidação</div>
+      <div class="ti">Um perfil de churrasco "raiz" com tom machão e cerveja gelada como personalidade</div>
+      <div class="ti">Gourmetização vazia: sem palavras em inglês pra parecer chique</div>
+      <div class="ti">Fast food: nada aqui é rápido de fazer, e isso é o orgulho da casa</div>
+      <div class="ti">A mais barata: o preço é justo pelo tempo e a qualidade, e ponto</div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 4 · LOGO -->
+<section id="logo" class="t-smoke"><div class="wrap">
+  <span class="num">04</span>
+  <h2 class="sec">Logo</h2>
+  <p class="lead">O logo é o maior patrimônio da marca: o retrato do Loyo em gravura sépia, sorrindo, sobre fundo creme, com o nome em serifa clássica e o selo "Carnes e Lanches". Ele conta a história sozinho.</p>
+
+  <div class="logo-show">
+    <div>
+      <div class="logo-tile"><img src="assets/logo.jpg" alt="Logo Casa Loyo"></div>
+      <div class="logo-tile logo-dark" style="margin-top:12px"><img src="assets/logo.jpg" alt="Logo Casa Loyo sobre fundo escuro"></div>
+    </div>
+    <div>
+      <h3 style="margin-top:0">Como usar</h3>
+      <ul>
+        <li>Sempre na versão circular completa, com respiro ao redor (mínimo: metade do diâmetro do círculo)</li>
+        <li>Sobre fundo creme, sépia escuro ou foto escurecida. Nunca sobre foto clara sem contraste</li>
+        <li>Nos cantos de artes e vídeos, pequeno e discreto, nunca gigante no meio</li>
+        <li>Não esticar, não rotacionar, não trocar as cores, não aplicar sombra ou contorno</li>
+        <li>Foto de perfil do Instagram: o logo exatamente como está</li>
+      </ul>
+      <div class="note"><strong>O Loyo é personagem, não mascote de piada.</strong> O retrato do pai pode aparecer em selos, assinaturas e no fechamento de vídeos, sempre com o carinho de homenagem. Nunca em montagem de humor ou meme.</div>
+      <p style="font-size:.9rem;color:var(--muted)">Pendência técnica: guardar o arquivo original do logo em alta resolução (vetor ou PNG grande). Hoje a versão disponível é a do perfil do Instagram, pequena. Vale pedir ao designer que fez.</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- 5 · CORES -->
+<section id="cores" class="t-cream"><div class="wrap">
+  <span class="num">05</span>
+  <h2 class="sec">Cores</h2>
+  <p class="lead">A paleta sai do próprio logo e do produto: creme do fundo, sépia do retrato, e os tons que o fogo cria na carne. Cada cor tem uma função, é isso que mantém as artes consistentes.</p>
+
+  <div class="swatches">
+    <div class="sw"><div class="chip" style="background:#f6eedf"></div><div class="info"><div class="nm">Creme Loyo</div><div class="hex">#F6EEDF</div><div class="fn">O fundo padrão de tudo: artes, cards, stories. É o papel da marca.</div></div></div>
+    <div class="sw"><div class="chip" style="background:#4a3728"></div><div class="info"><div class="nm">Sépia Loyo</div><div class="hex">#4A3728</div><div class="fn">A cor do retrato e dos textos. Títulos e texto sobre fundo claro.</div></div></div>
+    <div class="sw"><div class="chip" style="background:#382a1e"></div><div class="info"><div class="nm">Defumado Escuro</div><div class="hex">#382A1E</div><div class="fn">Fundos escuros, capas e faixas de contraste. O "escuro" da marca é marrom, nunca preto puro.</div></div></div>
+    <div class="sw"><div class="chip" style="background:#c25a2a"></div><div class="info"><div class="nm">Brasa</div><div class="hex">#C25A2A</div><div class="fn">O destaque: botões, CTAs, preços, detalhes que precisam chamar o olho. Usar pouco pra valer muito.</div></div></div>
+    <div class="sw"><div class="chip" style="background:#d9a441"></div><div class="info"><div class="nm">Dourado Crosta</div><div class="hex">#D9A441</div><div class="fn">Selos, filetes e detalhes nobres (a cor da casquinha da carne). Acompanha o sépia em capas escuras.</div></div></div>
+    <div class="sw"><div class="chip" style="background:#6e5b49"></div><div class="info"><div class="nm">Fumaça</div><div class="hex">#6E5B49</div><div class="fn">Textos secundários, legendas e apoios. O cinza da marca é aquecido.</div></div></div>
+  </div>
+
+  <div class="note"><strong>Regra de proporção:</strong> 60% creme, 30% sépia/defumado, 10% brasa e dourado. Se a arte estiver laranja demais, está errada.</div>
+</div></section>
+
+<!-- 6 · TIPOGRAFIA -->
+<section id="tipografia" class="t-butter"><div class="wrap">
+  <span class="num">06</span>
+  <h2 class="sec">Tipografia</h2>
+  <p class="lead">Duas famílias, gratuitas no Google Fonts e disponíveis no Canva. A serifa conversa com o logotipo clássico; a sem serifa segura o texto do dia a dia.</p>
+
+  <div class="type-card">
+    <div class="lbl">Títulos · Fraunces (600/700)</div>
+    <div class="sample-serif">Defumado com tempo e cuidado</div>
+    <div class="alt">No Canva/celular, se a Fraunces não estiver disponível: Playfair Display. Último recurso: Georgia.</div>
+  </div>
+  <div class="type-card">
+    <div class="lbl">Texto · Karla (400/700)</div>
+    <div class="sample-sans">São 8, 10, às vezes 12 horas de fogo baixo e lenha escolhida. Sem pressa, sem atalho. É esse tempo que faz a carne desmanchar sem precisar de faca.</div>
+    <div class="alt">No Canva/celular, se a Karla não estiver disponível: Open Sans ou Inter.</div>
+  </div>
+
+  <ul>
+    <li>Título curto em Fraunces, resto tudo em Karla. Nunca duas serifas juntas</li>
+    <li>Caixa alta só em palavras curtas de selo ("ENCOMENDAS ABERTAS"), nunca em frase inteira</li>
+    <li>Texto sobre foto: sempre com faixa ou sombra suave por trás, legibilidade primeiro</li>
+  </ul>
+</div></section>
+
+<!-- 7 · FOTOGRAFIA -->
+<section id="foto" class="t-cream"><div class="wrap">
+  <span class="num">07</span>
+  <h2 class="sec">Fotografia</h2>
+  <p class="lead">Dois boards: o que a Casa Loyo já tem (a base é boa) e o aspiracional, com referências profissionais de banco de imagem que mostram aonde a foto da casa pode chegar. A regra é uma só: produto de verdade, luz natural, textura em primeiro plano.</p>
+
+  <h3 style="margin-top:6px">O que já existe (feed real)</h3>
+  <div class="board">
+    <div><img src="assets/fogo-web.jpg" alt="Lenha em brasa"><div class="cap">O fogo como personagem</div></div>
+    <div><img src="assets/crosta-web.jpg" alt="Crosta do cupim" style="object-position:center 62%"><div class="cap">Textura em close</div></div>
+    <div><img src="assets/costela-web.jpg" alt="Costela com polenta"><div class="cap">O prato servido</div></div>
+    <div><img src="assets/brisket-web.jpg" alt="Peça na tábua" style="object-position:center 40%"><div class="cap">Madeira como base</div></div>
+    <div><img src="assets/burger-web.jpg" alt="Sanduíche de pulled pork"><div class="cap">O uso no dia a dia</div></div>
+    <div><img src="assets/prato-web.jpg" alt="Prato com cortes defumados"><div class="cap">O prato completo</div></div>
+  </div>
+
+  <h3>Aspiracional: aonde a foto pode chegar</h3>
+  <p style="font-size:.95rem;color:var(--muted)">Referências profissionais do Pexels (banco gratuito). Elas NÃO são pra postar: são o padrão de luz, fundo e composição pra perseguir fotografando o produto da casa.</p>
+  <div class="board asp">
+    <div><img src="assets/px_37153567-web.jpg" alt="Lenha queimando em close"><div class="cap">Fogo em close, fundo escuro</div></div>
+    <div><img src="assets/px_37238869-web.jpg" alt="Mãos no fogo com fumaça"><div class="cap">Mãos + fumaça no ar</div></div>
+    <div><img src="assets/px_36850029-web.jpg" alt="Carne desfiada na tábua com fundo escuro"><div class="cap">Produto herói, fundo escuro</div></div>
+    <div><img src="assets/px_8694617-web.jpg" alt="Corte fatiado com luz lateral"><div class="cap">Fatias com luz lateral</div></div>
+    <div><img src="assets/px_9500275-web.jpg" alt="Tábua servida vista de cima"><div class="cap">Mesa servida, vista de cima</div></div>
+  </div>
+
+  <div class="asp-card">
+    <h4>💡 O que copiar de cada referência (sugestão prática)</h4>
+    <p>Nenhuma dessas fotos precisa de equipamento profissional. O que faz a diferença é repetível com celular:</p>
+    <ul>
+      <li><strong>Fundo escuro atrás do produto:</strong> uma placa escura ou a sombra do ambiente. A carne salta na frente do fundo apagado (foto 3)</li>
+      <li><strong>Luz de um lado só:</strong> janela ou fim de tarde batendo de lado cria o brilho no suco da carne (foto 4)</li>
+      <li><strong>Fumaça e vapor visíveis:</strong> fotografar logo que abre o defumador, com a fumaça no ar (foto 2)</li>
+      <li><strong>Mãos trabalhando no quadro:</strong> a mão com a pinça ou desfiando dá vida e escala (fotos 2 e 3)</li>
+      <li><strong>Vista de cima pra mesa completa:</strong> tábua + molhos + acompanhamentos arrumados. É a foto de cardápio e de data especial (foto 5)</li>
+    </ul>
+  </div>
+
+  <div class="isnot">
+    <div class="col is">
+      <h5>Faça</h5>
+      <div class="ti">Luz natural de janela ou do quintal, de lado, criando volume</div>
+      <div class="ti">Fundos quentes: tábua de madeira, pano rústico, superfície neutra</div>
+      <div class="ti">Close na textura: crosta, suculência, fumaça subindo</div>
+      <div class="ti">Movimento em vídeo: cortar, desfiar, regar, o vapor saindo</div>
+      <div class="ti">Prato montado como o cliente vai servir em casa</div>
+    </div>
+    <div class="col not">
+      <h5>Evite</h5>
+      <div class="ti">Flash direto e luz branca fria de cozinha (mata a cor da carne)</div>
+      <div class="ti">Filtro pesado ou saturação estourada, a carne fica artificial</div>
+      <div class="ti">Fundo bagunçado: pia, embalagens, azulejo frio aparecendo</div>
+      <div class="ti">Postar foto de banco de imagem como se fosse o produto: as referências acima são só norte de estilo</div>
+      <div class="ti">Foto escura "estilosa" demais que esconde o produto</div>
+    </div>
+  </div>
+
+  <div class="note"><strong>Kit mínimo pra fotografar sozinho:</strong> celular limpo (lente!), perto de uma janela, tábua de madeira e um pano neutro. Fotografar TUDO no dia de produção: cru, temperado, no fogo, cortado, embalado. Um dia de fogo rende duas semanas de conteúdo.</div>
+</div></section>
+
+<!-- 8 · PERSONAS -->
+<section id="personas" class="t-smoke"><div class="wrap">
+  <span class="num">08</span>
+  <h2 class="sec">Personas</h2>
+  <p class="lead">Construídas a partir do briefing (classe média, rotina corrida, famílias com crianças, gostam de comer bem) e da pesquisa de mercado. Representam comportamentos, não pessoas específicas. Os retratos são ilustrativos, no mesmo estilo de gravura do logo.</p>
+  <div class="note">Os perfis de clientes reais estavam fechados no Instagram, então as personas foram montadas com a descrição do dono + padrão de consumo do nicho. <strong>Foco principal: a Fernanda</strong> (a família do fim de semana). O Ricardo entra forte nas datas comemorativas.</div>
+
+  <!-- Persona 1 -->
+  <div class="persona">
+    <div class="p-head">
+      <span class="p-eyebrow">Persona 1 · foco principal</span>
+      <h3 class="serif">Fernanda, 38</h3>
+      <div class="p-role">A mãe que quer o fim de semana especial sem viver na cozinha</div>
+    </div>
+    <div class="cols">
+      <div class="pcard">
+        <img class="img" src="assets/persona_fernanda.jpg" alt="Retrato ilustrado da persona Fernanda">
+        <div class="facts">
+          <h4>Ficha rápida</h4>
+          <div class="fact"><b>Idade:</b> 35 a 45 anos</div>
+          <div class="fact"><b>Vida:</b> casada, 2 filhos (5 e 9 anos)</div>
+          <div class="fact"><b>Trabalho:</b> coordenadora administrativa, CLT</div>
+          <div class="fact"><b>Cidade:</b> Piracicaba, bairro de classe média</div>
+          <div class="fact"><b>Renda familiar:</b> R$ 8 a 15 mil</div>
+          <div class="fact"><b>Onde vive online:</b> Instagram e WhatsApp, à noite e no intervalo do almoço</div>
+        </div>
+      </div>
+      <div>
+        <p class="qlead">"Eu queria fazer um almoço diferente no domingo, mas quando vejo já é meio-dia e eu ainda tô no fogão."</p>
+        <div class="block"><h4>Resumo</h4><p>Trabalha a semana inteira, ama receber a família e comer bem, mas o tempo de descanso é curto e disputado. Sabe o que é uma carne boa (o marido vive mandando vídeo de churrasco), só não tem defumador, técnica nem 10 horas livres. O fim de semana é sagrado: é quando a família senta junta.</p></div>
+        <div class="block"><h4>Rotina</h4><p>Segunda a sexta no piloto automático: trabalho, escola das crianças, marmita, janta rápida. Sábado é mercado e casa. Domingo é o dia da família, e é aí que ela quer acertar: um almoço gostoso, sem virar refém da cozinha.</p></div>
+        <h3 style="margin-top:20px">O que ela valoriza</h3>
+        <ul class="values">
+          <li><span class="n">1</span>Tempo com a família, principalmente no fim de semana</li>
+          <li><span class="n">2</span>Comida de qualidade de verdade, não industrializada</li>
+          <li><span class="n">3</span>Praticidade que não pareça preguiça: ela ainda quer "servir bem"</li>
+          <li><span class="n">4</span>Saber de onde vem e quem fez</li>
+          <li><span class="n">5</span>Surpreender a família sem estourar o orçamento</li>
+        </ul>
+        <div class="block tension"><h4>A dor</h4><p>Quer o almoço especial mas não tem tempo, equipamento nem conhecimento pra fazer. E o delivery comum já enjoou: pizza e hambúrguer não são "almoço de domingo".</p></div>
+        <div class="block want"><h4>O que ela quer</h4><p>Abrir a embalagem, aquecer, montar um prato bonito e ouvir "nossa, que carne é essa?". Crédito de anfitriã, sem o trabalho de pitmaster.</p></div>
+        <h3>Frases que ela diz</h3>
+        <div class="quotes">
+          <div class="q">"Domingo eu quero comer bem, mas não quero passar o dia cozinhando."</div>
+          <div class="q">"Pedir pizza de novo? A gente pediu semana passada."</div>
+          <div class="q">"Se for só aquecer, eu compro na hora."</div>
+        </div>
+        <h3>Como falar com ela</h3>
+        <div class="talk">
+          <div class="talk-col talk-do">
+            <h5>Faça</h5>
+            <div class="ti">Mostre o prato pronto na mesa de casa, não só a peça crua</div>
+            <div class="ti">Diga sempre COMO é fácil servir: "aquece em 20 minutos"</div>
+            <div class="ti">Fale de domingo, família, visita chegando</div>
+            <div class="ti">Dê ideias de acompanhamento simples</div>
+            <div class="ti">Responda rápido no WhatsApp com cardápio e preço claros</div>
+          </div>
+          <div class="talk-col talk-dont">
+            <h5>Evite</h5>
+            <div class="ti">Jargão de pitmaster sem explicar (smoke ring, bark, wrap)</div>
+            <div class="ti">Falar só da técnica e esquecer da mesa dela</div>
+            <div class="ti">Preço escondido ou "chama no direct" sem resposta ágil</div>
+            <div class="ti">Tom de macho de churrasco, ela é quem decide a compra</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Persona 2 -->
+  <div class="persona" style="margin-top:44px">
+    <div class="p-head">
+      <span class="p-eyebrow">Persona 2 · as datas especiais</span>
+      <h3 class="serif">Ricardo, 45</h3>
+      <div class="p-role">O anfitrião que quer impressionar sem arriscar</div>
+    </div>
+    <div class="cols">
+      <div class="pcard">
+        <img class="img" src="assets/persona_ricardo.jpg" alt="Retrato ilustrado da persona Ricardo">
+        <div class="facts">
+          <h4>Ficha rápida</h4>
+          <div class="fact"><b>Idade:</b> 40 a 55 anos</div>
+          <div class="fact"><b>Vida:</b> casado, filhos adolescentes</div>
+          <div class="fact"><b>Trabalho:</b> autônomo ou gerente, agenda cheia</div>
+          <div class="fact"><b>Cidade:</b> Piracicaba e região</div>
+          <div class="fact"><b>Ocasiões:</b> aniversários, dia dos pais, jogo com os amigos, fim de ano</div>
+          <div class="fact"><b>Onde vive online:</b> Instagram, grupos de WhatsApp da família e dos amigos</div>
+        </div>
+      </div>
+      <div>
+        <p class="qlead">"Eu assisto vídeo de defumação toda semana. Fazer? Não tenho nem o equipamento nem a paciência."</p>
+        <div class="block"><h4>Resumo</h4><p>Aprecia carne de verdade, acompanha canais de churrasco e sabe reconhecer um trabalho bem feito. Gosta de receber em casa e de ser o responsável pela comida boa, mas já passou vergonha tentando algo além do seu domínio. Em data especial, não arrisca: quer garantia.</p></div>
+        <div class="block"><h4>Rotina</h4><p>Semana longa de trabalho. O churrasco de sempre ele faz bem, mas sabe que costela de 10 horas é outro esporte. Quando o aniversário da esposa ou o almoço do dia dos pais chega, procura algo que suba o nível da mesa.</p></div>
+        <h3 style="margin-top:20px">O que ele valoriza</h3>
+        <ul class="values">
+          <li><span class="n">1</span>Qualidade reconhecível: ponto, suculência, defumação de verdade</li>
+          <li><span class="n">2</span>O status de servir algo fora do comum</li>
+          <li><span class="n">3</span>Confiar em quem fez (quer saber do processo)</li>
+          <li><span class="n">4</span>Zero risco em data importante</li>
+          <li><span class="n">5</span>História pra contar na mesa</li>
+        </ul>
+        <div class="block tension"><h4>A dor</h4><p>Sabe apreciar, mas não sabe executar. Tem medo de pagar caro em algo que chegue ressecado ou sem gosto de fumaça de verdade, e de ficar mal na frente de todo mundo.</p></div>
+        <div class="block want"><h4>O que ele quer</h4><p>Chegar com a peça, contar que foram 12 horas de fogo de lenha, servir e colher os elogios. Ele quer ser o cara que descobriu a Casa Loyo.</p></div>
+        <h3>Frases que ele diz</h3>
+        <div class="quotes">
+          <div class="q">"Isso aqui foi defumado quantas horas?"</div>
+          <div class="q">"No aniversário dela eu quero alguma coisa diferente, não o churrasco de sempre."</div>
+          <div class="q">"Se for bom mesmo, virei cliente."</div>
+        </div>
+        <h3>Como falar com ele</h3>
+        <div class="talk">
+          <div class="talk-col talk-do">
+            <h5>Faça</h5>
+            <div class="ti">Mostre o processo: lenha, horas, temperatura, corte</div>
+            <div class="ti">Use os termos certos, explicando na primeira vez</div>
+            <div class="ti">Poste com antecedência das datas (ele encomenda antes)</div>
+            <div class="ti">Dê a ele a história pra contar: por que cupim, por que essa lenha</div>
+            <div class="ti">Prova social: depoimento e foto de cliente servindo</div>
+          </div>
+          <div class="talk-col talk-dont">
+            <h5>Evite</h5>
+            <div class="ti">Tratar como leigo, ele pesquisa e compara</div>
+            <div class="ti">Prometer o que não segura em volume de data especial</div>
+            <div class="ti">Foto escura ou desleixada, ele julga pelo visual</div>
+            <div class="ti">Deixar de responder dúvida técnica no comentário</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 9 · DORES -->
+<section id="dores" class="t-ember"><div class="wrap">
+  <span class="num">09</span>
+  <h2 class="sec">Mapa de dores e desejos</h2>
+  <p class="lead">As 5 dores do briefing, ranqueadas por força de compra, e como usar cada uma na comunicação. Toda pauta de post nasce de uma dessas linhas.</p>
+  <div class="twrap"><table>
+    <tr><th>Dor / desejo</th><th>Força</th><th>Como usar na comunicação</th></tr>
+    <tr><td><strong>"Quero, mas não sei nem tenho como fazer"</strong><br>Sem conhecimento, equipamento e tempo</td><td><span class="stars">★★★★★</span></td><td>É a dor número 1 e a razão de existir da marca. Mostrar o processo (horas, fogo, técnica) e fechar sempre com "chega pronto na sua casa". O contraste faz a venda.</td></tr>
+    <tr><td><strong>Praticidade no descanso e no dia a dia</strong></td><td><span class="stars">★★★★★</span></td><td>"Aquece em 20 minutos", "abre, monta e serve". Falar do tempo que sobra: mesa, família, sofá. Nunca vender praticidade como preguiça, e sim como tempo bem gasto.</td></tr>
+    <tr><td><strong>Algo especial em data comemorativa</strong></td><td><span class="stars">★★★★</span></td><td>Calendário de datas (dia dos pais, aniversários, fim de ano) com posts antecipados e encomenda com prazo. É o pico de ticket do ano.</td></tr>
+    <tr><td><strong>Sair do trivial das refeições</strong></td><td><span class="stars">★★★★</span></td><td>Mostrar usos além da peça: sanduíche de pulled pork na sexta, risoto com o caldo da carne, brisket no pão. "Sexta diferente" vira pauta fixa.</td></tr>
+    <tr><td><strong>Qualidade com procedência</strong></td><td><span class="stars">★★★</span></td><td>Bastidor honesto: escolha do corte, tempero, lenha, embalagem. Não prometer "qualidade", mostrar o cuidado que a prova.</td></tr>
+  </table></div>
+  <div class="note"><strong>Regra de ouro:</strong> dor 1 + dor 2 aparecem em quase todo post (é o motor). Dores 3 e 4 dão o calendário e a variedade. A dor 5 nunca vira slogan, vira evidência.</div>
+</div></section>
+
+<!-- 10 · LINHA EDITORIAL -->
+<section id="pilares" class="t-cream"><div class="wrap">
+  <span class="num">10</span>
+  <h2 class="sec">Linha editorial: 5 pilares</h2>
+  <p class="lead">O mix pensado pro objetivo "equilíbrio": metade constrói autoridade e conexão, metade puxa venda. As porcentagens são pra um mês típico de 12 posts.</p>
+
+  <div class="pillar" style="--pc:#c25a2a"><span class="pct">30%</span><h3>🔥 Fogo e Processo</h3><p>As horas de defumação, a lenha, o tempero, o corte na tábua. É o pilar que constrói autoridade e justifica o preço.</p><div class="img">Imagem: vídeo curto do fogo aceso, timelapse da defumação, mãos temperando, corte fatiando com fumaça.</div></div>
+  <div class="pillar" style="--pc:#9c4520"><span class="pct">25%</span><h3>🍖 Água na Boca</h3><p>O produto como herói: casquinha escura, suculência, a colher cortando o cupim. Post que vende sem pedir licença.</p><div class="img">Imagem: close de textura em luz natural, fatia levantada, o "pull" da carne desfiando.</div></div>
+  <div class="pillar" style="--pc:#d9a441"><span class="pct">20%</span><h3>🏠 Mesa da Família</h3><p>O produto servido na vida real: almoço de domingo, visita em casa, data especial. É onde a Fernanda se enxerga.</p><div class="img">Imagem: prato montado na mesa, travessa passando de mão, antes e depois de "aquecer e servir".</div></div>
+  <div class="pillar" style="--pc:#4a3728"><span class="pct">15%</span><h3>💡 Escola do Defumado</h3><p>Educação rápida que gera salvamento: como aquecer sem ressecar, o que é brisket, quanto pedir por pessoa, harmonização simples.</p><div class="img">Imagem: carrossel de texto limpo sobre foto, ou vídeo falado de 30 segundos.</div></div>
+  <div class="pillar" style="--pc:#2f7d5b"><span class="pct">10%</span><h3>📣 Chama no WhatsApp</h3><p>Venda direta: cardápio da semana, combo do fim de semana, aviso de encomenda pra data. Pouco e bem feito, porque os outros pilares já aqueceram.</p><div class="img">Imagem: foto do produto + texto claro de oferta, prazo e link do WhatsApp.</div></div>
+</div></section>
+
+<!-- 11 · POST NA PRÁTICA -->
+<section id="pratica" class="t-butter"><div class="wrap">
+  <span class="num">11</span>
+  <h2 class="sec">Como fica um post na prática</h2>
+  <p class="lead">A parte mais importante do guia. A anatomia que todo post segue, e 4 posts prontos, um de cada pilar, no formato real do Instagram: sem negrito, sem itálico, com emoji na medida.</p>
+
+  <div class="anatomy">
+    <span class="achip"><b>1.</b> Imagem que para o dedo</span>
+    <span class="achip"><b>2.</b> Primeira linha que fisga</span>
+    <span class="achip"><b>3.</b> Corpo curto, uma ideia por linha</span>
+    <span class="achip"><b>4.</b> Um único CTA</span>
+    <span class="achip"><b>5.</b> 3 a 5 hashtags</span>
+  </div>
+
+  <div class="igrid">
+    <div class="igpost">
+      <span class="igtag">Pilar: Fogo e Processo</span>
+      <div class="ihead"><img class="iav" src="assets/logo.jpg" alt=""><span class="ihandle">casa.loyo</span></div>
+      <img class="iimg" src="assets/fogo-web.jpg" alt="Lenha em brasa no defumador">
+      <div class="iact"><span>♡</span><span>💬</span><span>✈</span><span class="save">🔖</span></div>
+      <div class="icap">Nada aqui fica pronto antes da hora.
+
+São 8, 10, às vezes 12 horas de fogo baixo e lenha escolhida. Sem pressa, sem atalho.
+
+É esse tempo que faz a carne desmanchar sem precisar de faca.
+
+Quer provar? Chama a gente no WhatsApp da bio 🔥
+
+<span class="h">#defumados #bbq #piracicaba #carnedefumada</span></div>
+    </div>
+
+    <div class="igpost">
+      <span class="igtag">Pilar: Água na Boca</span>
+      <div class="ihead"><img class="iav" src="assets/logo.jpg" alt=""><span class="ihandle">casa.loyo</span></div>
+      <img class="iimg" src="assets/crosta-web.jpg" alt="Cupim defumado com crosta" style="object-position:center 62%">
+      <div class="iact"><span>♡</span><span>💬</span><span>✈</span><span class="save">🔖</span></div>
+      <div class="icap">O favorito da casa: cupim no ponto que a colher corta.
+
+Horas de fogo baixo até chegar nessa casquinha escura por fora e suculência por dentro.
+
+Chega embalado, pronto pra aquecer e servir.
+
+Garanta o seu pro fim de semana: WhatsApp na bio 🤤
+
+<span class="h">#cupimdefumado #defumados #piracicaba</span></div>
+    </div>
+
+    <div class="igpost">
+      <span class="igtag">Pilar: Mesa da Família</span>
+      <div class="ihead"><img class="iav" src="assets/logo.jpg" alt=""><span class="ihandle">casa.loyo</span></div>
+      <img class="iimg" src="assets/costela-web.jpg" alt="Costela defumada com polenta cremosa">
+      <div class="iact"><span>♡</span><span>💬</span><span>✈</span><span class="save">🔖</span></div>
+      <div class="icap">O almoço de domingo resolvido, sem você passar o domingo na cozinha.
+
+Costela defumada com polenta cremosa. Aquece, monta o prato e senta com todo mundo.
+
+Porque o melhor do almoço em família é estar na mesa, não no fogão ❤️
+
+Encomendas pelo WhatsApp da bio.
+
+<span class="h">#almocodedomingo #costeladefumada #piracicaba</span></div>
+    </div>
+
+    <div class="igpost">
+      <span class="igtag">Pilar: Escola do Defumado</span>
+      <div class="ihead"><img class="iav" src="assets/logo.jpg" alt=""><span class="ihandle">casa.loyo</span></div>
+      <img class="iimg" src="assets/brisket-web.jpg" alt="Peça de carne defumada na tábua" style="object-position:center 40%">
+      <div class="iact"><span>♡</span><span>💬</span><span>✈</span><span class="save">🔖</span></div>
+      <div class="icap">Como aquecer seu defumado sem ressecar:
+
+1. Tire da geladeira 20 minutos antes
+2. Forno a 150 graus, peça coberta com papel alumínio
+3. 15 a 20 minutos e está no ponto
+
+O trabalho das 10 horas de fogo já foi nosso. O seu são 20 minutos.
+
+Salva esse post pro fim de semana 📌
+
+<span class="h">#defumados #dicasdecozinha #piracicaba</span></div>
+    </div>
+  </div>
+
+  <div class="keynote"><strong>Repare no padrão:</strong> primeira linha em gancho (curiosidade, benefício ou número), frases curtas com respiro entre elas, um único pedido por post (WhatsApp OU salvar, nunca os dois), e hashtags poucas e locais. O Instagram não tem negrito nem cor no texto: a ênfase vem do ritmo das frases.</div>
+</div></section>
+
+<!-- 12 · BIO -->
+<section id="bio" class="t-smoke"><div class="wrap">
+  <span class="num">12</span>
+  <h2 class="sec">Bio do perfil</h2>
+  <p class="lead">A bio tem 3 trabalhos: dizer o que é em 2 segundos, dar o motivo pra seguir e apontar pro WhatsApp. O campo Nome é o único que o Instagram busca, então ele carrega as palavras de busca.</p>
+
+  <div class="note"><strong>Campo Nome (busca):</strong> <code>Casa Loyo | Carnes Defumadas Piracicaba</code></div>
+
+  <div class="bio rec"><span class="selo">Recomendada</span><span class="lbl">Opção 1 · completa</span>🔥 Carnes defumadas artesanais em Piracicaba
+🍖 Brisket, cupim, costela e lanches
+🏠 Pro almoço em família ou a data especial
+👇 Encomende pelo WhatsApp</div>
+
+  <div class="bio"><span class="lbl">Opção 2 · enxuta</span>Defumação artesanal em Piracicaba 🔥
+Do nosso fogo pra sua mesa 🍖
+Encomendas pelo WhatsApp 👇</div>
+
+  <div class="bio"><span class="lbl">Opção 3 · com a promessa</span>🔥 Defumação artesanal com horas de fogo e lenha
+🍖 A carne especial do seu fim de semana, pronta pra servir
+📍 Piracicaba · encomendas no WhatsApp 👇</div>
+
+  <h3>Destaques sugeridos</h3>
+  <ul>
+    <li><strong>Cardápio</strong>: cortes, porções e preços atuais</li>
+    <li><strong>Como funciona</strong>: encomenda, retirada/entrega, como aquecer</li>
+    <li><strong>Bastidores</strong>: o fogo, a lenha, o processo</li>
+    <li><strong>Quem somos</strong>: a história do Loyo e da marca</li>
+    <li><strong>Clientes</strong>: repost de stories e depoimentos</li>
+  </ul>
+</div></section>
+
+<!-- 13 · MANUAL -->
+<section id="manual" class="t-cream"><div class="wrap">
+  <span class="num">13</span>
+  <h2 class="sec">Manual de postagem</h2>
+  <p class="lead">As regras práticas pro dia a dia. Com esse manual + o bloco de contexto da seção 15, o Claude escreve qualquer post no tom certo.</p>
+
+  <h3>Linguagem</h3>
+  <ul>
+    <li>Tom de conversa, de igual pra igual: como quem explica pra um amigo o que fez no fogo</li>
+    <li>Frases curtas. Uma ideia por linha, linha em branco entre os blocos</li>
+    <li>Termo técnico pode, explicado na primeira vez ("brisket, o peito bovino defumado")</li>
+    <li>Fale do resultado na mesa do cliente, não da especificação do produto</li>
+    <li>Sem travessão em nenhum texto. Use vírgula ou dois pontos</li>
+    <li>Sem caixa alta gritada, sem "IMPERDÍVEL", sem tom de liquidação</li>
+    <li>Emoji com moderação: 1 a 3 por post, sempre no fim da linha 🔥</li>
+    <li><strong>O conteúdo fala de carne.</strong> Os cookies não ganham post próprio nem entram na bio: no máximo aparecem de coadjuvante numa foto de mesa, sem virar pauta</li>
+  </ul>
+
+  <h3>Biblioteca de CTAs (um por post)</h3>
+  <div class="twrap"><table>
+    <tr><th>Objetivo</th><th>CTA</th></tr>
+    <tr><td>Venda</td><td>"Encomende pelo WhatsApp da bio" · "Garanta o seu pro fim de semana" · "Chama a gente no WhatsApp"</td></tr>
+    <tr><td>Data especial</td><td>"As encomendas pro dia dos pais fecham quinta" · "Reserve a sua peça pra data"</td></tr>
+    <tr><td>Salvamento</td><td>"Salva esse post pro fim de semana" · "Manda pra quem precisa ver isso"</td></tr>
+    <tr><td>Conversa</td><td>"Qual desses você pediria primeiro?" · "Time cupim ou time costela?"</td></tr>
+    <tr><td>Prova</td><td>"Marca a gente quando servir que a gente reposta"</td></tr>
+  </table></div>
+
+  <h3>Formatos e ritmo</h3>
+  <ul>
+    <li><strong>3 posts por semana</strong>: terça (processo ou educação), quinta (água na boca ou oferta do fds), domingo (mesa da família)</li>
+    <li><strong>Stories 3x por semana</strong>: bastidor cru do dia de produção, enquete simples, repost de cliente</li>
+    <li><strong>Reels</strong> sempre que houver movimento (fogo, corte, desfiar): é o formato que alcança quem não segue</li>
+    <li><strong>Carrossel</strong> pra educação (passo a passo, quanto pedir por pessoa)</li>
+    <li><strong>Foto única</strong> pra produto e mesa: luz natural resolve, não precisa de design</li>
+    <li><strong>Produção em lote:</strong> no dia de defumação, filmar e fotografar tudo de uma vez (fogo, tempero, corte, embalagem). Rende 2 semanas de conteúdo</li>
+  </ul>
+
+  <h3>Hashtags (3 a 5 por post)</h3>
+  <ul>
+    <li><strong>Sempre:</strong> #piracicaba + 1 do produto (#cupimdefumado, #costeladefumada, #brisket)</li>
+    <li><strong>Rotativas:</strong> #defumados #bbq #carnedefumada #churrasco #comidaartesanal #almocodedomingo</li>
+    <li>Nada de bloco com 30 hashtags: não ajuda alcance e suja a legenda</li>
+  </ul>
+
+  <h3>Rotina com o Claude</h3>
+  <ul>
+    <li>Cole o bloco "Contexto pronto pro Claude" (seção 15) uma vez por conversa</li>
+    <li>Depois é só pedir: "post do pilar Água na Boca sobre a costela que sai sábado"</li>
+    <li>Revise 2 coisas antes de postar: o preço/prazo está certo? a primeira linha fisga?</li>
+  </ul>
+</div></section>
+
+<!-- 14 · IDEIAS -->
+<section id="ideias" class="t-ember"><div class="wrap">
+  <span class="num">14</span>
+  <h2 class="sec">Banco de ideias pra começar</h2>
+  <p class="lead">12 pautas prontas, já distribuídas nos pilares. Um mês de conteúdo resolvido.</p>
+  <div class="twrap"><table>
+    <tr><th>Pilar</th><th>Pauta</th></tr>
+    <tr><td>🔥 Fogo e Processo</td><td>Timelapse das 10 horas de defumação em 30 segundos</td></tr>
+    <tr><td>🔥 Fogo e Processo</td><td>"Por que lenha e não carvão?" com o fogo aceso de fundo</td></tr>
+    <tr><td>🔥 Fogo e Processo</td><td>O tempero da casa sendo aplicado na peça crua (vídeo de mãos)</td></tr>
+    <tr><td>🍖 Água na Boca</td><td>A colher cortando o cupim, sem trilha, só o som</td></tr>
+    <tr><td>🍖 Água na Boca</td><td>Pulled pork sendo desfiado na mão, close</td></tr>
+    <tr><td>🍖 Água na Boca</td><td>Brisket fatiado contra a luz, mostrando o anel de fumaça (e explicando o que é)</td></tr>
+    <tr><td>🏠 Mesa da Família</td><td>Antes e depois: embalagem fechada → prato de domingo montado</td></tr>
+    <tr><td>🏠 Mesa da Família</td><td>A história do Loyo: quem é o rosto do logo (post de apresentação, fixar no perfil)</td></tr>
+    <tr><td>🏠 Mesa da Família</td><td>Cliente servindo em casa (repost autorizado de stories)</td></tr>
+    <tr><td>💡 Escola do Defumado</td><td>Carrossel: quanto pedir por pessoa (tabela simples de gramas)</td></tr>
+    <tr><td>💡 Escola do Defumado</td><td>3 acompanhamentos de 15 minutos que combinam com defumado</td></tr>
+    <tr><td>📣 Chama no WhatsApp</td><td>Cardápio do fim de semana, toda quinta, com prazo de encomenda claro</td></tr>
+  </table></div>
+</div></section>
+
+<!-- 15 · CONTEXTO PRO CLAUDE -->
+<section id="claude" class="t-butter"><div class="wrap">
+  <span class="num">15</span>
+  <h2 class="sec">Contexto pronto pro Claude</h2>
+  <p class="lead">Cole o bloco abaixo no início de uma conversa com o Claude e peça o post que quiser ("post do pilar Água na Boca sobre a costela de sábado"). Ele já sai no tom, no formato e com as regras da marca.</p>
+
+  <div class="ctx"><span class="lbl">Copiar daqui pra baixo</span><pre>
+Você escreve posts de Instagram para a CASA LOYO, marca artesanal de carnes
+defumadas de Piracicaba (SP). Perfil: @casa.loyo. Pedidos pelo WhatsApp da bio.
+
+SOBRE A MARCA
+Defumação artesanal de verdade: 8 a 12 horas de fogo baixo com lenha escolhida.
+Produtos: brisket, cupim, costela, pulled pork e lanches.
+Tudo chega pronto: o cliente só aquece (forno 150 graus, 15-20 min) e serve.
+A marca homenageia o Loyo, pai do fundador, apreciador de comida que nunca
+recusou uma carne. O logo é o retrato dele. Essência: comida que abraça,
+feita com o tempo que ela merece.
+Bandeira: "Defumado com tempo e cuidado. Do nosso fogo pra sua mesa."
+A Casa Loyo vende o almoço especial SEM O TRABALHO: as horas de fogo são
+nossas, as horas de mesa são do cliente.
+
+PÚBLICO
+1) Fernanda, 38: mãe de classe média, rotina corrida, quer o almoço de domingo
+   especial sem passar o dia na cozinha. Decide a compra. Falar de mesa,
+   família, praticidade que não parece preguiça.
+2) Ricardo, 45: anfitrião que aprecia BBQ, assiste vídeos de defumação mas não
+   tem equipamento nem tempo. Compra pra datas especiais. Falar de processo,
+   horas de fogo, história pra contar na mesa.
+
+PILARES DE CONTEÚDO (mix mensal)
+30% Fogo e Processo (autoridade: horas, lenha, tempero, corte)
+25% Água na Boca (produto: textura, suculência, close)
+20% Mesa da Família (prato servido, domingo, datas)
+15% Escola do Defumado (dicas: como aquecer, quanto pedir por pessoa)
+10% Chama no WhatsApp (cardápio da semana, encomenda de data)
+
+IDENTIDADE VISUAL (pra sugerir imagem)
+Cores: creme #F6EEDF (fundo), sépia #4A3728 (texto), brasa #C25A2A (destaque),
+dourado #D9A441 (selos). Fontes: Fraunces (títulos) e Karla (texto).
+Foto: produto real, luz natural de lado, fundo de madeira ou escuro, close
+na textura. Nunca foto de banco de imagem no feed.
+
+FORMATO DE TODO POST
+1. Primeira linha que fisga (curiosidade, benefício ou número)
+2. Corpo curto: frases curtas, UMA ideia por linha, linha em branco entre blocos
+3. UM único CTA por post ("Encomende pelo WhatsApp da bio", "Garanta o seu pro
+   fim de semana", "Salva esse post", "Time cupim ou time costela?")
+4. 3 a 5 hashtags no fim: #piracicaba + produto + 1-2 de nicho
+   (#defumados #bbq #carnedefumada #almocodedomingo)
+
+REGRAS DE TEXTO (obrigatórias)
+- Tom de conversa, de igual pra igual, com orgulho do processo. "A gente",
+  "aqui na casa", "nosso fogo".
+- SEM travessão em nenhum texto. Usar vírgula ou dois pontos.
+- SEM negrito, itálico ou formatação (Instagram não tem).
+- Emoji com moderação: 1 a 3 por post, no fim da linha.
+- Sem caixa alta gritada, sem "IMPERDÍVEL", sem tom de liquidação.
+- Termo técnico sempre com tradução na primeira vez ("brisket, o peito bovino").
+- Falar do resultado na mesa do cliente, não da especificação do produto.
+- O CONTEÚDO É SOBRE CARNE. Não criar post, legenda ou bio sobre os cookies:
+  eles não são pauta. No máximo aparecem de coadjuvante numa foto de mesa.
+- Nunca prometer o que não foi dito: preços, prazos e cardápio só quando o
+  dono informar no pedido.
+
+QUANDO EU PEDIR UM POST
+Pergunte só o essencial que faltar (produto, preço, prazo). Entregue: sugestão
+de imagem/vídeo (1 linha) + legenda pronta pra colar.
+</pre></div>
+
+  <div class="final">
+    <div class="big">A regra que resume o guia inteiro:<br>mostre o <b>tempo no fogo</b>, venda o <b>tempo na mesa.</b></div>
+  </div>
+</div></section>
+
+<footer>
+  <div class="wrap">Guia de Marca e Conteúdo · Casa Loyo · Piracicaba · agosto de 2026<br>Pesquisa: mercado de BBQ Brasil 2025/26 + análise dos perfis SRCUSTELA, Smoker Barbecue, Dona Nice, Deli Deli e Franklin BBQ. Fotos aspiracionais: Pexels (uso livre).</div>
+</footer>
+
 </body>
 </html>
