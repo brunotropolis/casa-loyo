@@ -171,6 +171,17 @@
   .bio .lbl{display:block;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--dour);margin-bottom:8px;font-weight:700}
   .selo{position:absolute;top:-12px;right:16px;background:var(--dour);color:#2a1a0d;font-weight:700;font-size:.76rem;padding:5px 12px;border-radius:20px;box-shadow:0 8px 18px -8px rgba(0,0,0,.5)}
 
+  .biopage{display:grid;grid-template-columns:360px 1fr;gap:26px;align-items:start;margin:20px 0}
+  .phone{background:var(--sepia-deep);border-radius:38px;padding:14px;box-shadow:0 24px 60px -30px rgba(43,26,15,.6);max-width:340px;margin:0 auto}
+  .phone .screen{background:var(--cream);border-radius:26px;padding:30px 20px 24px;text-align:center}
+  .phone .plogo{width:88px;height:88px;border-radius:50%;border:3px solid var(--dour);margin-bottom:10px}
+  .phone .pname{font-family:'Fraunces',serif;font-weight:700;font-size:1.3rem;color:var(--sepia)}
+  .phone .ptag{font-size:.85rem;color:var(--muted);margin:4px 0 18px;line-height:1.45}
+  .pbtn{display:block;text-decoration:none;border-radius:14px;padding:14px 16px;font-weight:700;font-size:.95rem;margin-bottom:10px;transition:.2s}
+  .pbtn.main{background:var(--brasa);color:#fff;box-shadow:0 10px 24px -12px rgba(194,90,42,.7)}
+  .pbtn.sec{background:#fff;color:var(--sepia);border:1.5px solid var(--line)}
+  .pbtn small{display:block;font-weight:500;font-size:.76rem;opacity:.85;margin-top:2px}
+  .phone .pfoot{font-size:.75rem;color:var(--muted);margin-top:12px}
   .ctx{background:var(--sepia-deep);color:#efe3cd;border-radius:16px;padding:8px;margin:18px 0;position:relative}
   .ctx pre{white-space:pre-wrap;font-family:ui-monospace,Consolas,monospace;font-size:.83rem;line-height:1.6;padding:20px 22px;overflow:auto}
   .ctx .lbl{position:absolute;top:-12px;left:18px;background:var(--dour);color:#2a1a0d;font-weight:700;font-size:.76rem;padding:5px 12px;border-radius:20px}
@@ -218,6 +229,7 @@
     .swatches{grid-template-columns:1fr 1fr}
     .board{grid-template-columns:1fr 1fr}
     .board.asp{grid-template-columns:1fr 1fr}
+    .biopage{grid-template-columns:1fr}
   }
 </style>
 </head>
@@ -250,7 +262,8 @@
     <a href="#bio">12· Bio</a>
     <a href="#manual">13· Manual</a>
     <a href="#ideias">14· Ideias</a>
-    <a href="#claude">15· Claude</a>
+    <a href="#linkbio">15· Link da bio</a>
+    <a href="#claude">16· Claude</a>
   </div>
 </nav>
 
@@ -749,7 +762,7 @@ Encomendas pelo WhatsApp 👇</div>
 <section id="manual" class="t-cream"><div class="wrap">
   <span class="num">13</span>
   <h2 class="sec">Manual de postagem</h2>
-  <p class="lead">As regras práticas pro dia a dia. Com esse manual + o bloco de contexto da seção 15, o Claude escreve qualquer post no tom certo.</p>
+  <p class="lead">As regras práticas pro dia a dia. Com esse manual + o bloco de contexto da seção 16, o Claude escreve qualquer post no tom certo.</p>
 
   <h3>Linguagem</h3>
   <ul>
@@ -792,7 +805,7 @@ Encomendas pelo WhatsApp 👇</div>
 
   <h3>Rotina com o Claude</h3>
   <ul>
-    <li>Cole o bloco "Contexto pronto pro Claude" (seção 15) uma vez por conversa</li>
+    <li>Cole o bloco "Contexto pronto pro Claude" (seção 16) uma vez por conversa</li>
     <li>Depois é só pedir: "post do pilar Água na Boca sobre a costela que sai sábado"</li>
     <li>Revise 2 coisas antes de postar: o preço/prazo está certo? a primeira linha fisga?</li>
   </ul>
@@ -820,9 +833,91 @@ Encomendas pelo WhatsApp 👇</div>
   </table></div>
 </div></section>
 
-<!-- 15 · CONTEXTO PRO CLAUDE -->
-<section id="claude" class="t-butter"><div class="wrap">
+<!-- 15 · LINK DA BIO -->
+<section id="linkbio" class="t-cream"><div class="wrap">
   <span class="num">15</span>
+  <h2 class="sec">Link da bio</h2>
+  <p class="lead">O link da bio hoje aponta só pro WhatsApp. O certo é uma pagininha própria da marca, com os 3 canais de pedido, o WhatsApp como CTA principal no topo. Abaixo, o modelo de como fica e o prompt pronto pro Claude Code criar e publicar sozinho.</p>
+
+  <div class="biopage">
+    <div class="phone">
+      <div class="screen">
+        <img class="plogo" src="assets/logo.jpg" alt="Casa Loyo">
+        <div class="pname">Casa Loyo</div>
+        <p class="ptag">Carnes defumadas artesanais em Piracicaba 🔥<br>Do nosso fogo pra sua mesa</p>
+        <a class="pbtn main" href="https://wa.me/5519999752795">🔥 Encomende pelo WhatsApp<small>resposta rápida, cardápio e valores</small></a>
+        <a class="pbtn sec" href="https://www.ifood.com.br/delivery/piracicaba-sp/casa-loyo---defumados-e-cookies-vila-monteiro/7002b199-0972-4d72-af95-abba01b9b832">🛵 Peça no iFood<small>entrega na sua casa</small></a>
+        <a class="pbtn sec" href="https://pedido.brendi.com.br/casa-loyo">🍽️ Cardápio online (Brendi)<small>pedido direto, sem taxa de app</small></a>
+        <div class="pfoot">@casa.loyo · Piracicaba, SP</div>
+      </div>
+    </div>
+    <div>
+      <h3 style="margin-top:0">Por que assim</h3>
+      <ul>
+        <li><strong>WhatsApp em primeiro e em destaque:</strong> é o canal de encomenda com maior ticket (peças e datas especiais). Os apps ficam como alternativa de conveniência</li>
+        <li><strong>Botão do pedido direto (Brendi) com o argumento "sem taxa de app":</strong> incentiva o canal onde a margem é melhor</li>
+        <li><strong>Visual da marca:</strong> fundo creme, logo no topo, botão principal na cor brasa, tipografia do guia. Nada de template colorido de linktree genérico</li>
+        <li><strong>Um link só na bio:</strong> essa página passa a ser o único link do perfil, e os stories apontam sempre pra ela ("link na bio")</li>
+      </ul>
+      <div class="note"><strong>Detalhe importante do link do iFood:</strong> usar a URL limpa da loja (sem os parâmetros <code>utm_</code> e <code>fbclid</code> que vêm colados quando se copia do app). Os parâmetros são rastros de um compartilhamento antigo e não servem pra nada aqui.</div>
+    </div>
+  </div>
+
+  <h3>Prompt pronto pro Claude Code (criar e publicar a página)</h3>
+  <p style="font-size:.95rem;color:var(--muted)">Cole o bloco abaixo no Claude Code. Ele cria a página, publica no GitHub Pages e, se houver domínio próprio na Cloudflare, configura o DNS. Só é preciso estar logado no GitHub (e na Cloudflare, se for usar domínio).</p>
+
+  <div class="ctx"><span class="lbl">Copiar daqui pra baixo</span><pre>
+Crie e publique a página de link da bio da CASA LOYO (carnes defumadas
+artesanais, Piracicaba). Página estática, um index.html único, mobile-first.
+
+CONTEÚDO DA PÁGINA (nesta ordem)
+1. Logo circular da marca no topo (arquivo assets/logo.jpg do repositório,
+   ou peça o arquivo se não existir)
+2. Nome: Casa Loyo
+3. Frase: "Carnes defumadas artesanais em Piracicaba. Do nosso fogo pra
+   sua mesa."
+4. Botao principal (destaque, cor #C25A2A, texto branco):
+   "Encomende pelo WhatsApp" -> https://wa.me/5519999752795
+5. Botao secundario (fundo branco, borda fina):
+   "Peça no iFood" ->
+   https://www.ifood.com.br/delivery/piracicaba-sp/casa-loyo---defumados-e-cookies-vila-monteiro/7002b199-0972-4d72-af95-abba01b9b832
+6. Botao secundario: "Cardápio online (pedido direto)" ->
+   https://pedido.brendi.com.br/casa-loyo
+7. Rodapé discreto: @casa.loyo · Piracicaba, SP
+
+IDENTIDADE (obrigatória)
+- Fundo creme #F6EEDF, textos em sépia #4A3728, destaque brasa #C25A2A,
+  detalhes dourado #D9A441. Nunca preto puro.
+- Fontes do Google Fonts: Fraunces (títulos) e Karla (textos).
+- Botões grandes (mínimo 52px de altura), cantos arredondados (14px),
+  confortáveis pro dedão. Página leve, sem frameworks.
+- meta viewport, título "Casa Loyo · Pedidos" e favicon com o logo.
+
+PUBLICAÇÃO
+1. Crie um repositório público no GitHub chamado casa-loyo-bio com o
+   index.html na raiz (mais a pasta assets com o logo).
+2. Ative o GitHub Pages (branch main, pasta raiz) e me devolva a URL
+   (https://SEUUSUARIO.github.io/casa-loyo-bio/).
+3. SE eu tiver um domínio próprio na Cloudflare (me pergunte antes):
+   a. Na zona do domínio, crie um registro CNAME com nome "bio" apontando
+      para SEUUSUARIO.github.io, com proxy ligado (nuvem laranja).
+   b. No repositório, crie um arquivo chamado CNAME contendo só a linha
+      bio.MEUDOMINIO.com.br e configure esse mesmo domínio em
+      Settings > Pages > Custom domain, com Enforce HTTPS ligado.
+   c. Aguarde o certificado emitir e teste https://bio.MEUDOMINIO.com.br.
+4. Teste os 3 botões (têm que abrir WhatsApp, iFood e Brendi) e me mostre
+   um screenshot da página em tela de celular.
+5. Ao final, me lembre de trocar o link da bio do @casa.loyo por essa URL.
+
+REGRAS
+- Não usar travessão nos textos. Não inventar links nem canais além dos 3.
+- Não mencionar cookies em lugar nenhum da página.
+</pre></div>
+</div></section>
+
+<!-- 16 · CONTEXTO PRO CLAUDE -->
+<section id="claude" class="t-butter"><div class="wrap">
+  <span class="num">16</span>
   <h2 class="sec">Contexto pronto pro Claude</h2>
   <p class="lead">Cole o bloco abaixo no início de uma conversa com o Claude e peça o post que quiser ("post do pilar Água na Boca sobre a costela de sábado"). Ele já sai no tom, no formato e com as regras da marca.</p>
 
